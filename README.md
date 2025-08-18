@@ -7,8 +7,8 @@
 
 - 원본 저장소: `https://github.com/camp-robbie/java-workbook`
 - 내 포크와 원본의 용어
-  - **origin**: 내 깃허브 계정에 있는 포크
-  - **upstream**: 원본 저장소
+  - **origin**: 내 GitHub 계정에 있는 포크 저장소
+  - **upstream**: 원본 저장소 (예: camp-robbie/java-workbook)
 
 ---
 
