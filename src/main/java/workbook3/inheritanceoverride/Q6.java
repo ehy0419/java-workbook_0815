@@ -2,30 +2,41 @@ package main.java.workbook3.inheritanceoverride;
 
 import java.util.Scanner;
 
+///  추상 클래스
 abstract class Employee {
     abstract double getPay(); // TODO: 급여 반환
 }
 
+///  정규직
 class FullTimeEmployee extends Employee {
-    double monthlySalary;
+    double monthlySalary;                   // 월급
+
+    ///  생성자
     FullTimeEmployee(double monthlySalary) {
-        this.monthlySalary = monthlySalary;
+        this.monthlySalary = monthlySalary; // 월급 설정
     }
+
+    @Override
     double getPay() {
         // TODO: 정규직 급여 계산
-        return 0;
+        return monthlySalary;               // 정규직은 그대로 지급! 좋구만
     }
 }
 
+///  파트타임
 class PartTimeEmployee extends Employee {
-    double hourlyRate, hours;
+    double hourlyRate, hours;               // 시급, 근로시간
+
+    ///  생성자
     PartTimeEmployee(double hourlyRate, double hours) {
         this.hourlyRate = hourlyRate;
         this.hours = hours;
     }
+
+    @Override
     double getPay() {
         // TODO: 시간제 급여 계산
-        return 0;
+        return hourlyRate * hours;          // 급여 : 시급 * 시간
     }
 }
 
@@ -35,23 +46,25 @@ public class Q6 {
 
         // 첫 번째 직원
         String type1 = sc.next();
+
         Employee e1;
-        if (type1.equals("full")) {
-            double salary = sc.nextDouble();
+        if (type1.equals("full")) {                     // "full" 또는 "part"
+            double salary = sc.nextDouble();            // 월급
             e1 = new FullTimeEmployee(salary);
-        } else { // type1 == "part"
-            double rate = sc.nextDouble();
-            double h = sc.nextDouble();
+        } else {                                        // type1 == "part"
+            double rate = sc.nextDouble();              // 시급
+            double h = sc.nextDouble();                 // 근로시간
             e1 = new PartTimeEmployee(rate, h);
         }
 
         // 두 번째 직원
         String type2 = sc.next();
+
         Employee e2;
-        if (type2.equals("full")) {
+        if (type2.equals("full")) {                     // "full" 또는 "part"
             double salary = sc.nextDouble();
             e2 = new FullTimeEmployee(salary);
-        } else {
+        } else {                                        // type2 == "part"
             double rate = sc.nextDouble();
             double h = sc.nextDouble();
             e2 = new PartTimeEmployee(rate, h);
@@ -59,5 +72,7 @@ public class Q6 {
 
         System.out.println(e1.getPay());
         System.out.println(e2.getPay());
+
+        sc.close();
     }
 }
